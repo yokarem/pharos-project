@@ -1,0 +1,126 @@
+<mat-sidenav-container style="height: calc(100vh - 32px); background: transparent;">
+  <!-- === Drawer à droite === -->
+  <mat-sidenav position="end" mode="over" [(opened)]="isFilterOpen">
+    <app-filter-drawer
+      [optionsSociete]="optionsSociete"
+      [optionsMarque]="optionsMarque"
+      [value]="filters"
+      (applyFilters)="onApplyFilters($event)"
+      (close)="isFilterOpen = false">
+    </app-filter-drawer>
+  </mat-sidenav>
+
+  <!-- === Contenu principal === -->
+  <mat-sidenav-content>
+    <div class="card mat-elevation-z3">
+      <!-- === HEADER === -->
+      <div class="table-header">
+        <div class="left">
+          <!-- Titre en gras -->
+          <span class="title strong">Liste</span>
+
+          <!-- Séparateur vertical demandé -->
+          <span class="v-sep" aria-hidden="true"></span>
+
+          <!-- “Mes valeurs” en gras (label du checkbox) -->
+          <mat-checkbox [(ngModel)]="onlyMyValues" (change)="applyFilter()">
+            <span class="strong">Mes valeurs</span>
+          </mat-checkbox>
+
+          <!-- Champ de recherche : plus serré + arrondi + bordure mince -->
+          <mat-form-field appearance="outline" class="search-field pill-input">
+            <mat-icon matPrefix>search</mat-icon>
+            <input
+              matInput
+              placeholder="Code matériel"
+              [(ngModel)]="filterValue"
+              (input)="applyFilter()"
+            />
+          </mat-form-field>
+
+          <!-- Bouton Filtrer avec l’icône (image) -->
+<button mat-icon-button matTooltip="Filtrer" (click)="openFilters()">
+  <mat-icon class="material-symbols-outlined">filter_alt</mat-icon>
+</button>
+        </div>
+
+        <div class="right">
+          <!-- Notifications (inchangé) -->
+          <button
+            mat-icon-button
+            matTooltip="Notifications"
+            [matBadge]="notificationsCount"
+            matBadgeColor="warn"
+            [matBadgeHidden]="notificationsCount === 0"
+            [matMenuTriggerFor]="notifMenu">
+            <mat-icon>notifications</mat-icon>
+          </button>
+
+          <mat-menu #notifMenu="matMenu">
+            <button mat-menu-item disabled *ngIf="notificationsCount === 0">
+              <mat-icon>check_circle</mat-icon>
+              <span>Aucune notification</span>
+            </button>
+            <button mat-menu-item *ngFor="let n of notifications" (click)="openNotification(n)">
+              <mat-icon>notifications</mat-icon>
+              <span>{{ n }}</span>
+            </button>
+          </mat-menu>
+
+          <!-- === Export menu === -->
+          <button
+            mat-stroked-button
+            color="primary"
+            [matMenuTriggerFor]="exportMenu"
+            class="btn-export">
+            <span class="label">Export</span>
+            <mat-icon>download</mat-icon>
+            <mat-icon class="caret">expand_more</mat-icon>
+          </button>
+
+          <mat-menu #exportMenu="matMenu">
+            <button mat-menu-item (click)="exportCsv()">
+              <mat-icon>table_rows</mat-icon>
+              <span>CSV</span>
+            </button>
+            <button mat-menu-item (click)="exportExcel()">
+              <mat-icon>grid_on</mat-icon>
+              <span>Excel</span>
+            </button>
+            <button mat-menu-item (click)="printPdf()">
+              <mat-icon>picture_as_pdf</mat-icon>
+              <span>Imprimer / PDF</span>
+            </button>
+          </mat-menu>
+
+          <!-- Bouton Ajouter : même logique, couleur gérée par CSS (#568df4) -->
+          <button
+            mat-fab
+            color="primary"
+            class="add-fab"
+            matTooltip="Ajouter un matériel"
+            (click)="openAddDialog()">
+            <mat-icon>add</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <!-- === [displayedColumns]="['societe','numeroParc']" === -->
+      <app-generic-table
+        #gt
+        [data]="dataSource.data"
+        [columns]="columns"
+        [displayedColumns]="displayedColumns"       
+        [selectable]="true"
+        [pageSizeOptions]="[10, 20, 50]"
+        [pageSize]="10"
+        [sortingDataAccessor]="dataSource.sortingDataAccessor"
+        [filterPredicate]="dataSource.filterPredicate"
+        [filterState]="filterPayload"
+        (sort)="onSortChange($event)"
+        (selectionChange)="onSelectionChange($event)"
+        (rowClick)="selection.toggle($event)">
+      </app-generic-table>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

@@ -1,0 +1,176 @@
+.card {
+  margin: 16px;
+  padding: 0;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+}
+
+/* HEADER */
+.table-header {
+  background-color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+.table-header .left { display: flex; align-items: center; gap: 12px; }
+.table-header .right { display: flex; align-items: center; gap: 8px; }
+
+/* Titre + libellé checkbox en gras */
+.title { margin-right: 4px; }
+.strong { font-weight: 700; }
+
+/* Séparateur vertical entre “Liste” et “Mes valeurs” */
+.v-sep {
+  width: 1px;
+  height: 22px;
+  background: #e5e7eb;
+  display: inline-block;
+  margin: 0 6px 0 2px;
+  border-radius: 1px;
+}
+
+/* Champ de recherche – plus serré + arrondi + bordure fine */
+.search-field { width: 280px; margin-bottom: -14px; }
+.pill-input .mat-mdc-form-field-flex { min-height: 34px; }             /* hauteur compacte */
+.pill-input .mat-mdc-form-field-infix { padding-top: 2px; padding-bottom: 2px; }
+.pill-input .mdc-notched-outline__leading,
+.pill-input .mdc-notched-outline__trailing {
+  border-radius: 999px !important;                                     /* pill */
+  border-width: 1px !important;                                        /* mince */
+}
+
+/* Icône filtre (image fournie) */
+.btn-filter-img { width: 40px; height: 40px; }
+.icon-filter { width: 22px; height: 22px; display: block; }
+
+/* TABLE */
+.table-container { overflow: auto; max-height: 62vh; background-color: white; }
+.custom-table { min-width: 1000px; width: 100%; }
+
+/* En-tête du tableau : bleu #568df4 (validé) */
+.custom-table th.mat-header-cell {
+  background: #568df4;
+  color: #fff;
+  font-weight: 700; font-size: 13px;
+  padding: 8px 10px;
+  border-right: 1px solid rgba(255,255,255,0.25);
+}
+.custom-table th.mat-header-cell:last-child { border-right: none; }
+
+/* Corps */
+.custom-table td.mat-cell {
+  font-size: 13px; color: #111827;
+  border-right: 1px solid #eef2f7;
+  padding: 8px 10px;
+}
+.custom-table td.mat-cell:last-child { border-right: none; }
+.custom-table tr.mat-row:hover { background: #f9fafb; }
+
+.custom-header-row { background: #568df4; color: #fff; font-weight: 700; }
+
+/* Paginator */
+mat-paginator { border-top: 1px solid #e5e7eb; }
+
+/* Bouton Export (texte + icônes alignés) */
+.btn-export .mdc-button__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-export .caret { margin-left: 2px; }
+
+/* Bouton Ajouter : même logique, couleur personnalisée */
+.add-fab {
+  width: 40px; height: 40px; line-height: 40px;
+  min-width: 40px !important; min-height: 40px !important;
+  background: #568df4 !important;   /* couleur demandée */
+  color: #fff !important;
+}
+
+/* Drawer */
+.mat-sidenav {
+  width: 360px;
+  box-shadow: 0 4px 24px rgba(0,0,0,.18);
+  border-left: 1px solid #e5e7eb;
+}
+
+/* --- Icônes de tri custom pour mat-sort-header (Angular Material) --- */
+
+/* 1) cacher l'arrow SVG par défaut */
+.custom-table th.mat-header-cell .mat-sort-header-arrow {
+  display: none !important;
+}
+
+/* 2) réserver de la place à droite du libellé */
+.custom-table th .mat-sort-header-content {
+  position: relative;
+  padding-right: 18px; /* espace pour l'icône */
+}
+
+/* 3) icône par défaut = "unfold_more" (non trié) */
+.custom-table th .mat-sort-header-content::after {
+  content: "unfold_more";
+  font-family: "Material Icons";    /* utilise la police déjà fournie par Angular Material */
+  font-weight: normal;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 1;
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: .9;
+}
+
+/* 4) états triés (asc/desc) via aria-sort */
+.custom-table th[aria-sort="ascending"] .mat-sort-header-content::after {
+  content: "arrow_upward";
+}
+
+.custom-table th[aria-sort="descending"] .mat-sort-header-content::after {
+  content: "arrow_downward";
+}
+/* ===== Remplacement global de l’icône de tri MatSort ===== */
+/* Cache la flèche SVG par défaut */
+::ng-deep .mat-sort-header-arrow {
+  display: none !important;
+}
+
+/* Réserve de la place pour l’icône à droite du libellé */
+::ng-deep .mat-sort-header-content {
+  position: relative;
+  padding-right: 18px; /* espace pour l'icône */
+}
+
+/* Icône par défaut : unfold_more (état non trié) */
+::ng-deep .mat-sort-header-content::after {
+  content: "unfold_more";
+  font-family: "Material Symbols Outlined", "Material Icons";
+  font-size: 18px;
+  line-height: 1;
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: .95;
+  color: #ffffff; /* blanc sur en-tête bleu */
+}
+
+/* État trié ascendant / descendant */
+::ng-deep th[aria-sort="ascending"] .mat-sort-header-content::after {
+  content: "arrow_upward";
+}
+::ng-deep th[aria-sort="descending"] .mat-sort-header-content::after {
+  content: "arrow_downward";
+}
+
+/* Compatibilité avec MDC/legacy : sel. sur .mat-mdc-header-cell et .mat-header-cell (optionnel) */
+::ng-deep th.mat-mdc-header-cell .mat-sort-header-content,
+::ng-deep th.mat-header-cell .mat-sort-header-content {
+  padding-right: 18px;
+}
